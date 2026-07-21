@@ -173,6 +173,7 @@ def simulate_cap_pair(
     template_mode: str = "thesis_bap",
     recording_sigma_ms: float = 0.08,
     backend: str = "cpu_direct",
+    normalize_pair: bool = True,
 ) -> SimulatedCAPPair:
     velocities = np.asarray([fiber.velocity_m_s for fiber in bundle.fibers], dtype=float)
     max_delay_ms = onset_offset_ms + max(near_distance_cm, far_distance_cm) / 100.0 / np.min(velocities) * 1000.0
@@ -199,9 +200,10 @@ def simulate_cap_pair(
         backend=backend,
     )
 
-    shared_scale = max(np.max(np.abs(cap_near)), np.max(np.abs(cap_far)), 1e-12)
-    cap_near = cap_near / shared_scale
-    cap_far = cap_far / shared_scale
+    if normalize_pair:
+        shared_scale = max(np.max(np.abs(cap_near)), np.max(np.abs(cap_far)), 1e-12)
+        cap_near = cap_near / shared_scale
+        cap_far = cap_far / shared_scale
     return SimulatedCAPPair(
         time_ms=time_ms,
         cap_near=cap_near,
