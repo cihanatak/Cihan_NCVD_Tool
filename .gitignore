@@ -9,10 +9,7 @@ __pycache__/
 build/
 outputs/
 
-dist/*.exe
-dist/*.zip
-
-NCVD_Çalışmalar/
+dist/
 
 .DS_Store
 Thumbs.db

@@ -1,5 +1,10 @@
-python G:\NCVD_Tez\scripts\run_thesis_simulation.py `
-  --output-dir G:\NCVD_Tez\outputs\rat_sciatic_reference `
+$ErrorActionPreference = "Stop"
+
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$python = "python"
+
+& $python "$projectRoot\scripts\run_thesis_simulation.py" `
+  --output-dir "$projectRoot\outputs\rat_sciatic_reference" `
   --bundle-radius-um 650 `
   --axons 8000 `
   --p-a 0.29 `
@@ -12,3 +17,8 @@ python G:\NCVD_Tez\scripts\run_thesis_simulation.py `
   --template-mode thesis_bap `
   --recording-sigma-ms 0.08 `
   --sigma-bins 3.0
+
+Write-Host ""
+Write-Host "Rat sciatic reference run completed."
+Write-Host "Outputs:"
+Write-Host "  $projectRoot\outputs\rat_sciatic_reference"
