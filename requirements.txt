@@ -1,5 +1,11 @@
-numpy
-pandas
-scipy
-matplotlib
-openpyxl
+# Versions the commands in README.md were run with (Python 3.11).
+numpy==1.26.4
+pandas==3.0.2
+scipy==1.15.3
+matplotlib==3.10.9
+openpyxl==3.1.5
+
+# Optional, not needed for the command-line scripts:
+#   tkinterdnd2   drag and drop in the desktop GUI (scripts/run_ncvd_gui.py)
+#   cupy          GPU backend of the forward model and of the benchmarks
+#   pyinstaller   scripts/build_ncvd_exe.ps1

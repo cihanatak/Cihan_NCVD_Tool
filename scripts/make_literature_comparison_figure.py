@@ -7,6 +7,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def gaussian_mixture(x: np.ndarray, components: list[tuple[float, float, float]]) -> np.ndarray:
     y = np.zeros_like(x, dtype=float)
@@ -26,12 +28,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Create a schematic literature comparison figure for NCVD.")
     parser.add_argument(
         "--estimated",
-        default=r"G:\NCVD_Tez\outputs\pycharm_thesis_demo\estimated_ncvd.csv",
+        default=str(ROOT / "outputs" / "pycharm_thesis_demo" / "estimated_ncvd.csv"),
         help="Estimated NCVD CSV produced by the thesis pipeline.",
     )
     parser.add_argument(
         "--output",
-        default=r"G:\NCVD_Tez\outputs\pycharm_thesis_demo\literature_ncvd_comparison.png",
+        default=str(ROOT / "outputs" / "pycharm_thesis_demo" / "literature_ncvd_comparison.png"),
         help="Output figure path.",
     )
     return parser

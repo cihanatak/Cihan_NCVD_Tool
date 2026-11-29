@@ -200,6 +200,7 @@ def generate_bundle_model(
     p_C: float = 0.8,
     seed: int | None = None,
     profile_name: str = "rat_sciatic_literature",
+    myelinated_category_weights: dict[str, float] | None = None,
 ) -> BundleModel:
     """Generate a thesis-style nerve bundle cross-section model.
 
@@ -214,6 +215,23 @@ def generate_bundle_model(
         raise ValueError("Only 'rat_sciatic_literature' is currently implemented.")
 
     profile = RAT_SCIATIC_LITERATURE_PROFILE
+    if myelinated_category_weights is not None:
+        categories = []
+        for category in profile["myelinated_categories"]:
+            weight = float(myelinated_category_weights.get(category["label"], category["weight"]))
+            if weight < 0:
+                raise ValueError("Myelinated category weights must be non-negative.")
+            categories.append({**category, "weight": weight})
+        total_weight = float(sum(category["weight"] for category in categories))
+        if total_weight <= 0:
+            raise ValueError("At least one myelinated category weight must be positive.")
+        profile = {
+            **profile,
+            "myelinated_categories": [
+                {**category, "weight": float(category["weight"]) / total_weight}
+                for category in categories
+            ],
+        }
     rng = np.random.default_rng(seed)
 
     total_fraction = p_A + p_C

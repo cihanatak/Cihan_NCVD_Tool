@@ -12,6 +12,7 @@ from scipy.optimize import nnls
 class NCVDResult:
     velocity_m_s: np.ndarray
     density: np.ndarray
+    density_raw: np.ndarray
     kernel: np.ndarray
     method: str
     cap_near_raw: np.ndarray
@@ -203,7 +204,16 @@ def compute_ncvd_from_two_caps(
     else:
         raise ValueError("method must be either 'nnls' or 'fft'.")
 
-    velocity_m_s, density = latency_to_velocity_distribution(
+    velocity_m_s, density_raw = latency_to_velocity_distribution(
+        kernel,
+        fs_hz,
+        distance_m,
+        v_min=v_min,
+        v_max=v_max,
+        n_bins=n_bins,
+        sigma_bins=0.0,
+    )
+    _, density = latency_to_velocity_distribution(
         kernel,
         fs_hz,
         distance_m,
@@ -216,6 +226,7 @@ def compute_ncvd_from_two_caps(
     return NCVDResult(
         velocity_m_s=velocity_m_s,
         density=density,
+        density_raw=density_raw,
         kernel=kernel,
         method=selected_method,
         cap_near_raw=near_raw,

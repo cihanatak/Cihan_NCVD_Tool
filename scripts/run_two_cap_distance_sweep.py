@@ -22,8 +22,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--input",
-        default=str(ROOT / "NCVD_Çalışmalar" / "two cap cvd.xlsx"),
-        help="Continuous A/B Excel trace.",
+        required=True,
+        help="Continuous A/B Excel trace (time in column A, amplitude in column B).",
     )
     parser.add_argument(
         "--output-dir",

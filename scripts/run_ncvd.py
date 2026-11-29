@@ -26,7 +26,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--input",
-        default=str(ROOT / "NCVD_Çalışmalar" / "cvds" / "cvd2.csv"),
+        default=str(ROOT / "examples" / "synthetic_two_cap_example_4cm.csv"),
         help="CSV or XLSX file with time, cap1, cap2.",
     )
     parser.add_argument(
